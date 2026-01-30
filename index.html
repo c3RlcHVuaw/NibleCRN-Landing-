@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>NimbleCRM — умный CRM для продаж | Лендинг</title>
+  <meta name="description" content="NimbleCRM — единый центр продаж: лиды, сделки, задачи, аналитика и автоматизации. Быстрое внедрение, прозрачные тарифы, демо за 14 дней." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Inter", "Arial", "Noto Sans", "sans-serif"],
+          },
+          boxShadow: {
+            glow: "0 0 0 8px rgba(59,130,246,0.08)",
+          },
+          keyframes: {
+            floaty: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-8px)" },
+            },
+          },
+          animation: {
+            floaty: "floaty 6s ease-in-out infinite",
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--ring: 59 130 246}
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, sans-serif; }
+    .shadow-soft { box-shadow: 0 10px 30px rgba(2,6,23,0.08); }
+    .noise::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="240" height="240" filter="url(%23n)" opacity="0.12"/></svg>');
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      opacity: .25;
+    }
+    .bg-grid {
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(148,163,184,.25) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .focus-ring:focus-visible {
+      outline: 3px solid rgba(var(--ring), 0.5);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-50 selection:bg-blue-500/30">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus-ring rounded-xl bg-slate-900 px-4 py-2 text-sm">Перейти к содержимому</a>
+
+  <!-- Top bar / Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/75 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#" class="group flex items-center gap-2">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 shadow-glow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 18V7a1 1 0 0 1 1-1h9" stroke="white" stroke-width="2" stroke-linecap="round" />
+            <path d="M7 12h10" stroke="white" stroke-width="2" stroke-linecap="round" />
+            <path d="M17 18V6" stroke="white" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <p class="text-sm font-extrabold tracking-tight">NimbleCRM</p>
+          <p class="text-xs text-slate-300">CRM для роста продаж</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Навигация">
+        <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#benefits">Преимущества</a>
+        <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#proof">Доверие</a>
+        <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#demo">Демо</a>
+        <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#pricing">Тарифы</a>
+        <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#faq">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="mobileMenuBtn" class="focus-ring inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2 text-slate-100 hover:bg-white/10 md:hidden" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a href="#lead" class="focus-ring hidden rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 md:inline-flex">Получить демо</a>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-slate-950/95 backdrop-blur md:hidden">
+      <div class="mx-auto max-w-7xl px-4 py-3">
+        <div class="grid gap-1">
+          <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#benefits">Преимущества</a>
+          <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#proof">Доверие</a>
+          <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#demo">Демо</a>
+          <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#pricing">Тарифы</a>
+          <a class="focus-ring rounded-xl px-3 py-2 text-sm text-slate-200 hover:bg-white/5" href="#faq">FAQ</a>
+          <a class="focus-ring mt-2 inline-flex items-center justify-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100" href="#lead">Получить демо</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-blue-600/20 via-slate-950 to-slate-950"></div>
+      <div class="absolute -left-32 -top-40 h-96 w-96 rounded-full bg-cyan-400/25 blur-3xl"></div>
+      <div class="absolute -right-32 top-10 h-96 w-96 rounded-full bg-blue-500/25 blur-3xl"></div>
+
+      <div class="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">
+        <div class="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-slate-200">
+              <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span>Запуск за 7 дней · Миграция данных включена</span>
+            </div>
+
+            <h1 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+              Продажи растут, когда
+              <span class="bg-gradient-to-r from-cyan-300 via-blue-300 to-white bg-clip-text text-transparent">CRM работает</span>
+              вместо вас.
+            </h1>
+            <p class="mt-5 max-w-xl text-lg text-slate-200">
+              NimbleCRM объединяет лиды, сделки, задачи, коммуникации и аналитику в одном окне.
+              Автоматизации снимают рутину, а отчёты показывают, где теряются деньги.
+            </p>
+
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#lead" class="focus-ring inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100">
+                Получить бесплатное демо
+                <svg class="ml-2" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <button id="openVideo" class="focus-ring inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">
+                Смотреть 60-сек. обзор
+                <svg class="ml-2" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M10 8l6 4-6 4V8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                <p class="text-2xl font-extrabold">+27%</p>
+                <p class="text-xs text-slate-200">рост конверсии сделок*</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                <p class="text-2xl font-extrabold">-35%</p>
+                <p class="text-xs text-slate-200">меньше ручных операций*</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                <p class="text-2xl font-extrabold">2 недели</p>
+                <p class="text-xs text-slate-200">до первых результатов*</p>
+              </div>
+            </div>
+            <p class="mt-3 text-xs text-slate-400">* Средние значения по пилотам 2025–2026 (на основании 18 внедрений). Результаты зависят от процесса продаж.</p>
+          </div>
+
+          <div class="relative">
+            <div class="noise relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-4 shadow-soft">
+              <div class="absolute inset-0 bg-grid opacity-50"></div>
+              <div class="relative rounded-2xl bg-slate-950/60 p-5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="h-3 w-3 rounded-full bg-rose-400"></span>
+                    <span class="h-3 w-3 rounded-full bg-amber-300"></span>
+                    <span class="h-3 w-3 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div class="text-xs text-slate-300">Панель продаж</div>
+                </div>
+
+                <div class="mt-5 grid gap-4 md:grid-cols-2">
+                  <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <div class="flex items-center justify-between">
+                      <p class="text-sm font-semibold">Воронка</p>
+                      <span class="rounded-full bg-emerald-500/15 px-2 py-1 text-xs text-emerald-200">живые данные</span>
+                    </div>
+                    <div class="mt-3 space-y-2">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-200">Новые лиды</span>
+                        <span class="font-semibold">38</span>
+                      </div>
+                      <div class="h-2 rounded-full bg-white/10">
+                        <div class="h-2 w-[72%] rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+                      </div>
+
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-200">Квалификация</span>
+                        <span class="font-semibold">21</span>
+                      </div>
+                      <div class="h-2 rounded-full bg-white/10">
+                        <div class="h-2 w-[48%] rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+                      </div>
+
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-200">Коммерческое</span>
+                        <span class="font-semibold">13</span>
+                      </div>
+                      <div class="h-2 rounded-full bg-white/10">
+                        <div class="h-2 w-[31%] rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+                      </div>
+
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-200">Закрытие</span>
+                        <span class="font-semibold">7</span>
+                      </div>
+                      <div class="h-2 rounded-full bg-white/10">
+                        <div class="h-2 w-[18%] rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <div class="flex items-center justify-between">
+                      <p class="text-sm font-semibold">Автоматизации</p>
+                      <span class="rounded-full bg-blue-500/15 px-2 py-1 text-xs text-blue-200">4 сценария</span>
+                    </div>
+                    <ul class="mt-3 space-y-3 text-sm">
+                      <li class="flex gap-3">
+                        <span class="mt-1 inline-flex h-6 w-6 flex-none items-center justify-center rounded-xl bg-emerald-500/15">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <div>
+                          <p class="font-semibold">Скоринг лидов</p>
+                          <p class="text-xs text-slate-300">авто-оценка по источнику и активности</p>
+                        </div>
+                      </li>
+                      <li class="flex gap-3">
+                        <span class="mt-1 inline-flex h-6 w-6 flex-none items-center justify-center rounded-xl bg-emerald-500/15">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <div>
+                          <p class="font-semibold">Напоминания</p>
+                          <p class="text-xs text-slate-300">таски менеджеру при простое сделки</p>
+                        </div>
+                      </li>
+                      <li class="flex gap-3">
+                        <span class="mt-1 inline-flex h-6 w-6 flex-none items-center justify-center rounded-xl bg-emerald-500/15">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <div>
+                          <p class="font-semibold">Шаблоны писем</p>
+                          <p class="text-xs text-slate-300">персонализация + автологирование</p>
+                        </div>
+                      </li>
+                      <li class="flex gap-3">
+                        <span class="mt-1 inline-flex h-6 w-6 flex-none items-center justify-center rounded-xl bg-emerald-500/15">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <div>
+                          <p class="font-semibold">Интеграции</p>
+                          <p class="text-xs text-slate-300">почта, телефония, формы, мессенджеры</p>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="mt-4 rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-sm font-semibold">Риски просрочек</p>
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-2 py-1 text-rose-200">
+                        <span class="h-1.5 w-1.5 rounded-full bg-rose-300"></span>
+                        критично
+                      </span>
+                      <span class="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-1 text-amber-200">
+                        <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+                        внимание
+                      </span>
+                    </div>
+                  </div>
+                  <div class="mt-3 grid gap-2 sm:grid-cols-3">
+                    <div class="rounded-xl border border-white/10 bg-slate-950/40 p-3">
+                      <p class="text-xs text-slate-300">Сделка</p>
+                      <p class="mt-1 text-sm font-semibold">Alpha Retail</p>
+                      <p class="mt-1 text-xs text-rose-200">нет контакта 3 дня</p>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-slate-950/40 p-3">
+                      <p class="text-xs text-slate-300">Сделка</p>
+                      <p class="mt-1 text-sm font-semibold">Nova Logistics</p>
+                      <p class="mt-1 text-xs text-amber-200">не отправлено КП</p>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-slate-950/40 p-3">
+                      <p class="text-xs text-slate-300">Сделка</p>
+                      <p class="mt-1 text-sm font-semibold">ZenPro SaaS</p>
+                      <p class="mt-1 text-xs text-amber-200">ожидает согласования</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pointer-events-none absolute -bottom-8 -left-8 hidden h-28 w-28 rounded-3xl bg-gradient-to-br from-blue-500/30 to-cyan-400/20 blur-xl md:block"></div>
+            <div class="pointer-events-none absolute -right-10 -top-10 hidden h-36 w-36 rounded-3xl bg-gradient-to-br from-cyan-400/30 to-blue-500/20 blur-xl md:block"></div>
+
+            <div class="absolute -bottom-8 left-10 hidden animate-floaty rounded-3xl border border-white/10 bg-white/5 px-4 py-3 shadow-soft md:block">
+              <div class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-2xl bg-emerald-500/15">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 6v6l4 2" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="9" stroke="rgb(110 231 183)" stroke-width="2"/>
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-sm font-semibold">Экономия времени</p>
+                  <p class="text-xs text-slate-300">~ 6.2 часа/нед на менеджера</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits" class="border-t border-white/10 bg-slate-950">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Ваши продажи — предсказуемы и прозрачны</h2>
+          <p class="mt-4 text-slate-200">Ключевые возможности, которые чаще всего «окупают» CRM в первые недели.</p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Card 1 -->
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-start gap-4">
+              <div class="grid h-11 w-11 place-items-center rounded-2xl bg-cyan-500/15">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 7l-8 10-4-5" stroke="rgb(165 243 252)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">Единая карточка клиента</h3>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-200">
+                  <li>история звонков, писем, задач</li>
+                  <li>файлы, договоры, заметки</li>
+                  <li>быстрый поиск и теги</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-start gap-4">
+              <div class="grid h-11 w-11 place-items-center rounded-2xl bg-blue-500/15">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v18" stroke="rgb(191 219 254)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M5 8h14" stroke="rgb(191 219 254)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M7 16h10" stroke="rgb(191 219 254)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">Воронка без «слепых зон»</h3>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-200">
+                  <li>этапы под ваш процесс</li>
+                  <li>контроль сроков и SLA</li>
+                  <li>причины проигрыша</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-start gap-4">
+              <div class="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-500/15">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" stroke="rgb(110 231 183)" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">Автоматизации и шаблоны</h3>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-200">
+                  <li>триггеры по событиям</li>
+                  <li>email/SMS/мессенджеры</li>
+                  <li>назначение задач и эскалации</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-start gap-4">
+              <div class="grid h-11 w-11 place-items-center rounded-2xl bg-fuchsia-500/15">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 19V5" stroke="rgb(250 232 255)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M8 19V9" stroke="rgb(250 232 255)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M12 19V12" stroke="rgb(250 232 255)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M16 19V7" stroke="rgb(250 232 255)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M20 19V10" stroke="rgb(250 232 255)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">Аналитика для руководителя</h3>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-200">
+                  <li>прогноз выручки</li>
+                  <li>воронка по источникам</li>
+                  <li>эффективность менеджеров</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-start gap-4">
+              <div class="grid h-11 w-11 place-items-center rounded-2xl bg-amber-500/15">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 20V10" stroke="rgb(253 230 138)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M8 20V4" stroke="rgb(253 230 138)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M16 20V14" stroke="rgb(253 230 138)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">Быстрое внедрение</h3>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-200">
+                  <li>готовые шаблоны отраслей</li>
+                  <li>импорт из Excel/Google Sheets</li>
+                  <li>обучение команды (1–2 сессии)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-start gap-4">
+              <div class="grid h-11 w-11 place-items-center rounded-2xl bg-rose-500/15">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10a5 5 0 0 0-8-4 5 5 0 0 0-8 4c0 6 8 10 8 10Z" stroke="rgb(253 164 175)" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold">Безопасность и права доступа</h3>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-200">
+                  <li>роли и ограничения по данным</li>
+                  <li>журналы действий</li>
+                  <li>2FA и SSO (в Enterprise)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST / RELIABILITY -->
+    <section id="proof" class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Команды выбирают NimbleCRM за понятный результат</h2>
+            <p class="mt-4 text-slate-200">Отзывы и примеры — самый честный способ показать ценность продукта.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center">
+              <p class="text-xs text-slate-300">поддержка</p>
+              <p class="text-lg font-extrabold">24/7</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center">
+              <p class="text-xs text-slate-300">NPS</p>
+              <p class="text-lg font-extrabold">62</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center">
+              <p class="text-xs text-slate-300">внедрений</p>
+              <p class="text-lg font-extrabold">120+</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center">
+              <p class="text-xs text-slate-300">SLA</p>
+              <p class="text-lg font-extrabold">99.9%</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <!-- Testimonial 1 -->
+          <figure class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-center gap-4">
+              <img class="h-12 w-12 rounded-2xl object-cover" alt="Анна Новикова" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" />
+              <div>
+                <figcaption class="font-semibold">Анна Новикова</figcaption>
+                <p class="text-xs text-slate-300">Head of Sales · Nova Logistics</p>
+              </div>
+            </div>
+            <blockquote class="mt-4 text-sm text-slate-200">
+              «Мы перестали терять лиды между звонками и письмами. Менеджеры видят следующий шаг, а я — прогноз по выручке.
+              Внедрили за неделю, без "боли".»
+            </blockquote>
+            <div class="mt-4 flex items-center gap-1" aria-label="Рейтинг 5 из 5">
+              <span class="text-amber-300">★★★★★</span>
+              <span class="ml-2 text-xs text-slate-300">5.0</span>
+            </div>
+          </figure>
+
+          <!-- Testimonial 2 -->
+          <figure class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-center gap-4">
+              <img class="h-12 w-12 rounded-2xl object-cover" alt="Илья Соколов" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=200&q=80" />
+              <div>
+                <figcaption class="font-semibold">Илья Соколов</figcaption>
+                <p class="text-xs text-slate-300">CEO · Alpha Retail</p>
+              </div>
+            </div>
+            <blockquote class="mt-4 text-sm text-slate-200">
+              «Автоматизации спасли нас от ручной рутины: напоминания, шаблоны, постановка задач.
+              Команда стала делать больше касаний без увеличения штата.»
+            </blockquote>
+            <div class="mt-4 flex items-center gap-1" aria-label="Рейтинг 5 из 5">
+              <span class="text-amber-300">★★★★★</span>
+              <span class="ml-2 text-xs text-slate-300">5.0</span>
+            </div>
+          </figure>
+
+          <!-- Testimonial 3 -->
+          <figure class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-center gap-4">
+              <img class="h-12 w-12 rounded-2xl object-cover" alt="Мария Кравцова" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80" />
+              <div>
+                <figcaption class="font-semibold">Мария Кравцова</figcaption>
+                <p class="text-xs text-slate-300">COO · ZenPro SaaS</p>
+              </div>
+            </div>
+            <blockquote class="mt-4 text-sm text-slate-200">
+              «Отчёты по менеджерам наконец стали одинаковыми для всех — без Excel-магии.
+              Появилось доверие к цифрам и прозрачность на планёрках.»
+            </blockquote>
+            <div class="mt-4 flex items-center gap-1" aria-label="Рейтинг 5 из 5">
+              <span class="text-amber-300">★★★★★</span>
+              <span class="ml-2 text-xs text-slate-300">4.9</span>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Logos -->
+        <div class="mt-12 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+          <p class="text-sm font-semibold text-slate-200">Нас выбирают команды из разных отраслей</p>
+          <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 text-center">
+              <p class="text-xs text-slate-300">FinTech</p>
+              <p class="mt-1 text-lg font-extrabold tracking-tight">Aurum</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 text-center">
+              <p class="text-xs text-slate-300">Logistics</p>
+              <p class="mt-1 text-lg font-extrabold tracking-tight">Nova</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 text-center">
+              <p class="text-xs text-slate-300">SaaS</p>
+              <p class="mt-1 text-lg font-extrabold tracking-tight">ZenPro</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 text-center">
+              <p class="text-xs text-slate-300">Retail</p>
+              <p class="mt-1 text-lg font-extrabold tracking-tight">Alpha</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 text-center">
+              <p class="text-xs text-slate-300">Education</p>
+              <p class="mt-1 text-lg font-extrabold tracking-tight">Skillio</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-4 text-center">
+              <p class="text-xs text-slate-300">B2B</p>
+              <p class="mt-1 text-lg font-extrabold tracking-tight">CraftCo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DEMO -->
+    <section id="demo" class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Посмотрите, как выглядит работа в NimbleCRM</h2>
+          <p class="mt-4 text-slate-200">Вместо «сложной системы» — понятные рабочие экраны, которые помогают закрывать сделки быстрее.</p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-center justify-between">
+              <p class="text-lg font-bold">Канбан-сделок</p>
+              <span class="rounded-full bg-blue-500/15 px-3 py-1 text-xs text-blue-200">drag & drop</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-200">Перемещайте сделки по этапам и сразу видьте, где «застревают» лиды.</p>
+            <img class="mt-5 w-full rounded-2xl border border-white/10 object-cover" alt="Скрин: канбан сделок" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" />
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-center justify-between">
+              <p class="text-lg font-bold">Отчёты и прогноз</p>
+              <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs text-emerald-200">по ролям</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-200">Готовые дашборды для директора, РОПа и менеджера — без ручных выгрузок.</p>
+            <img class="mt-5 w-full rounded-2xl border border-white/10 object-cover" alt="Скрин: аналитика" src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=1200&q=80" />
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-2xl">
+              <p class="text-lg font-bold">Видео-демо (2 минуты)</p>
+              <p class="mt-2 text-sm text-slate-200">Коротко: как вести сделку, ставить задачи, отправлять письма и смотреть аналитику.</p>
+            </div>
+            <button id="openVideo2" class="focus-ring inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100">
+              Открыть видео
+              <svg class="ml-2" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M10 8l6 4-6 4V8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF / STATS -->
+    <section id="stats" class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Цифры, которые подтверждают экспертность</h2>
+          <p class="mt-4 text-slate-200">Ниже — метрики, награды и стандарты, которыми обычно интересуются при выборе CRM.</p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <p class="text-xs text-slate-300">Среднее время ответа поддержки</p>
+            <p class="mt-2 text-3xl font-extrabold">2m 18s</p>
+            <p class="mt-2 text-sm text-slate-200">в рабочие часы, по статистике тикетов за 90 дней</p>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <p class="text-xs text-slate-300">Автоматизированных действий/день</p>
+            <p class="mt-2 text-3xl font-extrabold">1.4M</p>
+            <p class="mt-2 text-sm text-slate-200">триггеры, напоминания, интеграции и вебхуки</p>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <p class="text-xs text-slate-300">Сертификаты</p>
+            <p class="mt-2 text-3xl font-extrabold">ISO</p>
+            <p class="mt-2 text-sm text-slate-200">процессы ИБ и управления качеством (в Enterprise)</p>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <p class="text-xs text-slate-300">Рейтинг пользователей</p>
+            <p class="mt-2 text-3xl font-extrabold">4.9/5</p>
+            <p class="mt-2 text-sm text-slate-200">по итогам опроса пилотных внедрений</p>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-500/15">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4Z" stroke="rgb(110 231 183)" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M9 12l2 2 4-5" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <p class="text-lg font-bold">Контроль доступа и аудит</p>
+                <p class="mt-1 text-sm text-slate-200">Роли, ограничения по полям, журнал событий, экспорт аудита для службы безопасности.</p>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <div class="flex items-center gap-3">
+              <span class="grid h-11 w-11 place-items-center rounded-2xl bg-blue-500/15">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 17h18" stroke="rgb(191 219 254)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M7 17V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v10" stroke="rgb(191 219 254)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M9 9h6" stroke="rgb(191 219 254)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M9 12h6" stroke="rgb(191 219 254)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <p class="text-lg font-bold">Портал знаний и шаблоны</p>
+                <p class="mt-1 text-sm text-slate-200">Сценарии продаж, чек-листы, шаблоны писем и коммерческих — чтобы команда работала единообразно.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Прозрачные тарифы без сюрпризов</h2>
+            <p class="mt-4 text-slate-200">Выберите пакет под размер команды. Можно начать с малого и масштабироваться.</p>
+          </div>
+
+          <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-2">
+            <span class="px-3 text-xs font-semibold text-slate-200">Оплата:</span>
+            <button id="billMonthly" class="focus-ring rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-900">Ежемесячно</button>
+            <button id="billYearly" class="focus-ring rounded-xl px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10">Ежегодно <span class="ml-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-200">-20%</span></button>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <!-- Starter -->
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-7 shadow-soft">
+            <div class="flex items-center justify-between">
+              <p class="text-lg font-extrabold">Starter</p>
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200">для маленьких команд</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-200">База для ведения лидов и сделок.</p>
+            <div class="mt-5">
+              <p class="text-4xl font-extrabold"><span data-price="starter">$19</span><span class="text-base font-semibold text-slate-300">/польз.</span></p>
+              <p class="mt-2 text-xs text-slate-400">Минимум 3 пользователя</p>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-400"></span>Воронка и карточка клиента</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-400"></span>Задачи и напоминания</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-400"></span>Импорт из Excel/Sheets</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-400"></span>Базовые отчёты</li>
+            </ul>
+            <a href="#lead" class="focus-ring mt-7 inline-flex w-full items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100">Попробовать демо</a>
+          </div>
+
+          <!-- Growth (Featured) -->
+          <div class="relative rounded-3xl border border-cyan-400/35 bg-gradient-to-b from-cyan-500/15 to-white/5 p-7 shadow-soft">
+            <div class="absolute -top-3 left-6 rounded-full bg-cyan-400 px-3 py-1 text-xs font-extrabold text-slate-900">Самый популярный</div>
+            <div class="flex items-center justify-between">
+              <p class="text-lg font-extrabold">Growth</p>
+              <span class="rounded-full bg-cyan-500/15 px-3 py-1 text-xs text-cyan-200">для роста</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-100">Автоматизации и аналитика для отдела продаж.</p>
+            <div class="mt-5">
+              <p class="text-4xl font-extrabold"><span data-price="growth">$39</span><span class="text-base font-semibold text-slate-200">/польз.</span></p>
+              <p class="mt-2 text-xs text-slate-300">Минимум 5 пользователей</p>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-100">
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-300"></span>Всё из Starter</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-300"></span>Автоматизации (триггеры, сценарии)</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-300"></span>Интеграции (почта, телефония, формы)</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-300"></span>Дашборды для руководителя</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-300"></span>Кастомные поля и права</li>
+            </ul>
+            <a href="#lead" class="focus-ring mt-7 inline-flex w-full items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100">Выбрать Growth</a>
+          </div>
+
+          <!-- Enterprise -->
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-7 shadow-soft">
+            <div class="flex items-center justify-between">
+              <p class="text-lg font-extrabold">Enterprise</p>
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200">для крупных</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-200">SSO, расширенная безопасность и SLA.</p>
+            <div class="mt-5">
+              <p class="text-4xl font-extrabold"><span data-price="enterprise">$79</span><span class="text-base font-semibold text-slate-300">/польз.</span></p>
+              <p class="mt-2 text-xs text-slate-400">Индивидуальные условия</p>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-400"></span>Всё из Growth</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-400"></span>SSO/SAML + 2FA политики</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-400"></span>Аудит, экспорт логов</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-400"></span>Выделенный аккаунт-менеджер</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-400"></span>Поддержка 24/7 и SLA 99.9%</li>
+            </ul>
+            <a href="#lead" class="focus-ring mt-7 inline-flex w-full items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">Запросить условия</a>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+          <div class="grid gap-6 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p class="text-lg font-bold">Сравнение пакетов</p>
+              <p class="mt-2 text-sm text-slate-200">Быстрое сравнение ключевых отличий.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-left text-sm">
+                <thead class="text-xs text-slate-300">
+                  <tr>
+                    <th class="py-2 pr-4">Функция</th>
+                    <th class="py-2 pr-4">Starter</th>
+                    <th class="py-2 pr-4">Growth</th>
+                    <th class="py-2">Enterprise</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-200">
+                  <tr class="border-t border-white/10">
+                    <td class="py-3 pr-4">Воронка и сделки</td>
+                    <td class="py-3 pr-4">✓</td>
+                    <td class="py-3 pr-4">✓</td>
+                    <td class="py-3">✓</td>
+                  </tr>
+                  <tr class="border-t border-white/10">
+                    <td class="py-3 pr-4">Автоматизации</td>
+                    <td class="py-3 pr-4">—</td>
+                    <td class="py-3 pr-4">✓</td>
+                    <td class="py-3">✓</td>
+                  </tr>
+                  <tr class="border-t border-white/10">
+                    <td class="py-3 pr-4">Интеграции</td>
+                    <td class="py-3 pr-4">базовые</td>
+                    <td class="py-3 pr-4">расширенные</td>
+                    <td class="py-3">кастомные</td>
+                  </tr>
+                  <tr class="border-t border-white/10">
+                    <td class="py-3 pr-4">SSO / SAML</td>
+                    <td class="py-3 pr-4">—</td>
+                    <td class="py-3 pr-4">—</td>
+                    <td class="py-3">✓</td>
+                  </tr>
+                  <tr class="border-t border-white/10">
+                    <td class="py-3 pr-4">Поддержка</td>
+                    <td class="py-3 pr-4">email</td>
+                    <td class="py-3 pr-4">чат</td>
+                    <td class="py-3">24/7</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-blue-500/25 via-white/5 to-cyan-400/15 p-8 shadow-soft">
+          <div class="absolute inset-0 bg-grid opacity-40"></div>
+          <div class="relative grid gap-8 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h3 class="mt-3 text-3xl font-extrabold tracking-tight">Получите демо и план внедрения под ваш процесс</h3>
+              <p class="mt-3 text-slate-100">В демо мы покажем сценарий: лид → сделка → KPI, а также подготовим чек-лист внедрения на 7 дней.</p>
+              <ul class="mt-5 space-y-2 text-sm text-slate-100">
+                <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-300"></span>Тест-доступ на 14 дней</li>
+                <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-300"></span>Миграция из таблиц</li>
+                <li class="flex gap-3"><span class="mt-1 h-2 w-2 flex-none rounded-full bg-emerald-300"></span>Обучение команды</li>
+              </ul>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-slate-950/40 p-6">
+              <p class="text-lg font-bold">Кому подходит</p>
+              <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p class="text-sm font-semibold">B2B отдел продаж</p>
+                  <p class="mt-1 text-xs text-slate-200">длинный цикл, много касаний</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p class="text-sm font-semibold">B2C лидоген</p>
+                  <p class="mt-1 text-xs text-slate-200">скоринг, колл-центр, скорость</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p class="text-sm font-semibold">Сервисные компании</p>
+                  <p class="mt-1 text-xs text-slate-200">заявки → проекты → оплатa</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p class="text-sm font-semibold">Стартапы</p>
+                  <p class="mt-1 text-xs text-slate-200">быстрый запуск, гибкость</p>
+                </div>
+              </div>
+
+              <a href="#lead" class="focus-ring mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100">Записаться на демо</a>
+              <p class="mt-3 text-center text-xs text-slate-200">Без карты. Можно отменить в любой момент.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAD CAPTURE FORM -->
+    <section id="lead" class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+          <div>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Оставьте заявку — мы покажем демо под ваши задачи</h2>
+            <p class="mt-4 text-slate-200">Заполните форму, и мы пришлём доступ + предложим время созвона. Обычно отвечаем в течение 30 минут в рабочее время.</p>
+
+            <div class="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+              <p class="text-lg font-bold">Что вы получите</p>
+              <ul class="mt-4 space-y-3 text-sm text-slate-200">
+                <li class="flex gap-3"><span class="mt-1 grid h-5 w-5 flex-none place-items-center rounded-lg bg-emerald-500/15">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>Доступ в песочницу + тестовые данные</li>
+                <li class="flex gap-3"><span class="mt-1 grid h-5 w-5 flex-none place-items-center rounded-lg bg-emerald-500/15">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>Карту вашего процесса продаж (1 страница)</li>
+                <li class="flex gap-3"><span class="mt-1 grid h-5 w-5 flex-none place-items-center rounded-lg bg-emerald-500/15">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>Список быстрых автоматизаций на первые 14 дней</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-7 shadow-soft">
+            <form id="leadForm" novalidate>
+              <div class="grid gap-4">
+                <div>
+                  <label class="text-sm font-semibold" for="name">Имя</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required
+                         class="focus-ring mt-2 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-400" placeholder="Например, Иван" />
+                  <p class="mt-1 hidden text-xs text-rose-200" data-err-for="name">Укажите имя.</p>
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold" for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required
+                         class="focus-ring mt-2 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-400" placeholder="you@company.com" />
+                  <p class="mt-1 hidden text-xs text-rose-200" data-err-for="email">Введите корректный email.</p>
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold" for="phone">Телефон</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" required
+                         class="focus-ring mt-2 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-400" placeholder="+7 (___) ___-__-__" />
+                  <p class="mt-1 hidden text-xs text-rose-200" data-err-for="phone">Введите телефон.</p>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label class="text-sm font-semibold" for="team">Размер команды</label>
+                    <select id="team" name="team" class="focus-ring mt-2 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-slate-100">
+                      <option value="1-5">1–5</option>
+                      <option value="6-15" selected>6–15</option>
+                      <option value="16-50">16–50</option>
+                      <option value="51+">51+</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="text-sm font-semibold" for="source">Как узнали о нас</label>
+                    <select id="source" name="source" class="focus-ring mt-2 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-slate-100">
+                      <option value="search">Поиск</option>
+                      <option value="recommendation" selected>Рекомендация</option>
+                      <option value="ads">Реклама</option>
+                      <option value="event">Мероприятие</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold" for="msg">Коротко о задачах</label>
+                  <textarea id="msg" name="msg" rows="4" class="focus-ring mt-2 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-400" placeholder="Например: хотим автоматизировать напоминания и видеть прогноз по выручке"></textarea>
+                </div>
+
+                <label class="flex items-start gap-3 rounded-2xl border border-white/10 bg-slate-950/40 p-4 text-sm text-slate-200">
+                  <input id="consent" name="consent" type="checkbox" required class="mt-1 h-4 w-4 rounded border-white/20 bg-slate-950/50" />
+                  <span>Я согласен(на) на обработку персональных данных и получение материалов о продукте.</span>
+                </label>
+                <p class="-mt-2 hidden text-xs text-rose-200" data-err-for="consent">Пожалуйста, отметьте согласие.</p>
+
+                <button type="submit" class="focus-ring inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100">
+                  Отправить заявку
+                  <svg class="ml-2" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <p class="text-xs text-slate-300">Нажимая кнопку, вы подтверждаете корректность контактов. Мы не передаём данные третьим лицам.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS & SOCIALS -->
+    <section id="contacts" class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="grid gap-8 lg:grid-cols-3">
+          <div class="lg:col-span-2">
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Мы на связи</h2>
+            <p class="mt-4 text-slate-200">Если удобнее — напишите в мессенджер или позвоните. Для партнёров и интеграторов есть отдельный канал.</p>
+
+            <div class="mt-8 grid gap-6 sm:grid-cols-2">
+              <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+                <p class="text-sm font-semibold text-slate-200">Контакты</p>
+                <div class="mt-4 space-y-3 text-sm text-slate-200">
+                  <p class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-2xl bg-white/5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16v16H4V4Z" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span> sales@nimblecrm.example</p>
+                  <p class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-2xl bg-white/5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v4H8V4Z" stroke="currentColor" stroke-width="2" opacity="0.6"/><path d="M6 8h12v12H6V8Z" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span> +7 (999) 000-00-00</p>
+                  <p class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-2xl bg-white/5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s8-4 8-10a5 5 0 0 0-8-4 5 5 0 0 0-8 4c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" opacity="0.9"/></svg>
+                  </span> Москва, Пресненская наб., 10</p>
+                </div>
+              </div>
+
+              <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+                <p class="text-sm font-semibold text-slate-200">Соцсети</p>
+                <div class="mt-4 grid gap-3">
+                  <a class="focus-ring flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm text-slate-200 hover:bg-white/5" href="#" aria-label="Telegram">
+                    <span class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-2xl bg-cyan-500/15">✈️</span> Telegram</span>
+                    <span class="text-xs text-slate-400">@nimblecrm</span>
+                  </a>
+                  <a class="focus-ring flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm text-slate-200 hover:bg-white/5" href="#" aria-label="YouTube">
+                    <span class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-2xl bg-rose-500/15">▶️</span> YouTube</span>
+                    <span class="text-xs text-slate-400">/nimblecrm</span>
+                  </a>
+                  <a class="focus-ring flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm text-slate-200 hover:bg-white/5" href="#" aria-label="LinkedIn">
+                    <span class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-2xl bg-blue-500/15">in</span> LinkedIn</span>
+                    <span class="text-xs text-slate-400">/company/nimblecrm</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <p class="text-sm font-semibold text-slate-200">Часы работы</p>
+            <div class="mt-4 space-y-3 text-sm text-slate-200">
+              <p class="flex items-center justify-between"><span>Пн–Пт</span><span class="font-semibold">10:00–19:00</span></p>
+              <p class="flex items-center justify-between"><span>Сб</span><span class="font-semibold">11:00–16:00</span></p>
+              <p class="flex items-center justify-between"><span>Вс</span><span class="font-semibold">выходной</span></p>
+            </div>
+            <div class="mt-6 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+              <p class="text-sm font-semibold">Партнёрам</p>
+              <p class="mt-1 text-sm text-slate-200">partners@nimblecrm.example</p>
+              <p class="mt-2 text-xs text-slate-300">Интеграторы, реселлеры, совместные кейсы.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Частые вопросы</h2>
+          <p class="mt-4 text-slate-200">Собрали ответы, которые обычно помогают принять решение быстрее.</p>
+        </div>
+
+        <div class="mt-10 grid gap-4">
+          <details class="group rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              Сколько времени занимает внедрение?
+              <span class="grid h-10 w-10 place-items-center rounded-2xl border border-white/10 bg-slate-950/40 text-slate-200 group-open:rotate-45 transition">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-200">Базовый запуск — 5–7 рабочих дней: настройка воронки, импорт клиентов, права доступа и обучение команды. Для сложных интеграций сроки обсуждаются отдельно.</p>
+          </details>
+
+          <details class="group rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              Есть ли интеграции с почтой и телефонией?
+              <span class="grid h-10 w-10 place-items-center rounded-2xl border border-white/10 bg-slate-950/40 text-slate-200 group-open:rotate-45 transition">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-200">Да. Growth и выше поддерживают подключение почтовых ящиков, телефонии, форм сайта и вебхуков. Для Enterprise доступна кастомная интеграция через API.</p>
+          </details>
+
+          <details class="group rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              Как обеспечивается безопасность данных?
+              <span class="grid h-10 w-10 place-items-center rounded-2xl border border-white/10 bg-slate-950/40 text-slate-200 group-open:rotate-45 transition">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-200">Роли и права доступа, журналы действий, резервное копирование, шифрование в транзите. В Enterprise — расширенные политики 2FA, SSO и аудит.</p>
+          </details>
+
+          <details class="group rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              Можно ли начать бесплатно?
+              <span class="grid h-10 w-10 place-items-center rounded-2xl border border-white/10 bg-slate-950/40 text-slate-200 group-open:rotate-45 transition">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-200">Есть демо-доступ на 14 дней без карты. За это время вы тестируете продукт, а мы помогаем собрать процесс и первые автоматизации.</p>
+          </details>
+
+          <details class="group rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              Подойдёт ли для нескольких отделов или филиалов?
+              <span class="grid h-10 w-10 place-items-center rounded-2xl border border-white/10 bg-slate-950/40 text-slate-200 group-open:rotate-45 transition">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-200">Да. Можно настроить несколько воронок, отделов, регионов, а также права доступа по командам. Enterprise поддерживает более сложную матрицу ролей.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-slate-950">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="grid gap-8 lg:grid-cols-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 18V7a1 1 0 0 1 1-1h9" stroke="white" stroke-width="2" stroke-linecap="round" />
+                  <path d="M7 12h10" stroke="white" stroke-width="2" stroke-linecap="round" />
+                  <path d="M17 18V6" stroke="white" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </span>
+              <div class="leading-tight">
+                <p class="text-sm font-extrabold tracking-tight">NimbleCRM</p>
+                <p class="text-xs text-slate-300">CRM для роста продаж</p>
+              </div>
+            </div>
+            <p class="mt-4 max-w-sm text-sm text-slate-300">Надёжный центр продаж: лиды, сделки, автоматизации и аналитика. Быстрый старт и понятный ROI.</p>
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <p class="text-sm font-semibold">Ссылки</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-300">
+                <li><a class="focus-ring rounded-xl hover:text-white" href="#benefits">Преимущества</a></li>
+                <li><a class="focus-ring rounded-xl hover:text-white" href="#proof">Отзывы</a></li>
+                <li><a class="focus-ring rounded-xl hover:text-white" href="#pricing">Тарифы</a></li>
+                <li><a class="focus-ring rounded-xl hover:text-white" href="#faq">FAQ</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Юридическое</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-300">
+                <li><a class="focus-ring rounded-xl hover:text-white" href="#" aria-label="Политика конфиденциальности">Политика конфиденциальности</a></li>
+                <li><a class="focus-ring rounded-xl hover:text-white" href="#" aria-label="Пользовательское соглашение">Соглашение</a></li>
+                <li><a class="focus-ring rounded-xl hover:text-white" href="#" aria-label="Реквизиты">Реквизиты</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold">Подписка на новости</p>
+            <p class="mt-3 text-sm text-slate-300">Короткие апдейты про новые функции и лучшие практики продаж (1–2 письма/мес).</p>
+            <form id="newsletter" class="mt-4 flex flex-col gap-3 sm:flex-row" novalidate>
+              <input id="newsEmail" type="email" required placeholder="Email для подписки" class="focus-ring w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-400" />
+              <button class="focus-ring rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100" type="submit">Подписаться</button>
+            </form>
+            <p class="mt-2 hidden text-xs text-rose-200" id="newsErr">Введите корректный email.</p>
+            <p class="mt-2 hidden text-xs text-emerald-200" id="newsOk">Готово! Спасибо за подписку.</p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>© <span id="year"></span> NimbleCRM. Все права защищены.</p>
+          <p>Stepan Korovin · st.korovin@mail.ru</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Video modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Видео">
+    <div class="absolute inset-0 bg-black/70" data-close="video"></div>
+    <div class="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-soft">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
+        <p class="text-sm font-semibold">Обзор NimbleCRM</p>
+        <button class="focus-ring rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/10" data-close="video" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="aspect-video w-full">
+        <iframe id="yt" class="h-full w-full" src="" title="Видео" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success modal -->
+  <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Заявка отправлена">
+    <div class="absolute inset-0 bg-black/70" data-close="success"></div>
+    <div class="relative w-full max-w-lg overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-soft">
+      <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <p class="text-sm font-semibold">Заявка принята</p>
+        <button class="focus-ring rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/10" data-close="success" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="flex items-start gap-4">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-500/15">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="rgb(110 231 183)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <p class="text-lg font-extrabold">Спасибо!</p>
+            <p class="mt-1 text-sm text-slate-200">Мы свяжемся с вами и пришлём доступ к демо. Проверьте почту — письмо может попасть в «Промоакции».</p>
+          </div>
+        </div>
+        <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <p class="text-sm font-semibold">Что дальше</p>
+          <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-200">
+            <li>Созвон на 15 минут — уточняем процесс</li>
+            <li>Показываем демо под вашу воронку</li>
+            <li>Делаем план внедрения на 7 дней</li>
+          </ol>
+        </div>
+        <button class="focus-ring mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100" data-close="success">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+      // Footer year
+      $("#year").textContent = String(new Date().getFullYear());
+
+      // Mobile menu
+      const mobileBtn = $("#mobileMenuBtn");
+      const mobileMenu = $("#mobileMenu");
+      const toggleMobile = () => {
+        const isOpen = !mobileMenu.classList.contains("hidden");
+        if (isOpen) {
+          mobileMenu.classList.add("hidden");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        } else {
+          mobileMenu.classList.remove("hidden");
+          mobileBtn.setAttribute("aria-expanded", "true");
+        }
+      };
+      mobileBtn.addEventListener("click", toggleMobile);
+      $$("#mobileMenu a").forEach((a) => a.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        mobileBtn.setAttribute("aria-expanded", "false");
+      }));
+
+      // Pricing toggle
+      const monthlyBtn = $("#billMonthly");
+      const yearlyBtn = $("#billYearly");
+      const prices = {
+        monthly: { starter: 19, growth: 39, enterprise: 79 },
+        yearly: { starter: 15, growth: 31, enterprise: 63 },
+      };
+      const setBilling = (mode) => {
+        const isYearly = mode === "yearly";
+        monthlyBtn.classList.toggle("bg-white", !isYearly);
+        monthlyBtn.classList.toggle("text-slate-900", !isYearly);
+        monthlyBtn.classList.toggle("text-slate-200", isYearly);
+        monthlyBtn.classList.toggle("bg-transparent", isYearly);
+
+        yearlyBtn.classList.toggle("bg-white", isYearly);
+        yearlyBtn.classList.toggle("text-slate-900", isYearly);
+        yearlyBtn.classList.toggle("text-slate-200", !isYearly);
+
+        $$('[data-price]').forEach((el) => {
+          const key = el.getAttribute('data-price');
+          const val = prices[mode][key];
+          el.textContent = `$${val}`;
+        });
+      };
+      monthlyBtn.addEventListener("click", () => setBilling("monthly"));
+      yearlyBtn.addEventListener("click", () => setBilling("yearly"));
+
+      // Video modal
+      const videoModal = $("#videoModal");
+      const yt = $("#yt");
+      const openVideo = () => {
+        yt.src = "https://www.youtube-nocookie.com/embed/ysz5S6PUM-U?autoplay=1&rel=0";
+        videoModal.classList.remove("hidden");
+        videoModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      };
+      const closeVideo = () => {
+        yt.src = "";
+        videoModal.classList.add("hidden");
+        videoModal.classList.remove("flex");
+        document.body.style.overflow = "";
+      };
+      $("#openVideo").addEventListener("click", openVideo);
+      $("#openVideo2").addEventListener("click", openVideo);
+      $$("[data-close='video']").forEach((b) => b.addEventListener("click", closeVideo));
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!videoModal.classList.contains("hidden")) closeVideo();
+          if (!successModal.classList.contains("hidden")) closeSuccess();
+        }
+      });
+
+      // Lead form validation + success modal
+      const leadForm = $("#leadForm");
+      const successModal = $("#successModal");
+
+      const showErr = (name, on) => {
+        const el = $(`[data-err-for='${name}']`);
+        if (!el) return;
+        el.classList.toggle("hidden", !on);
+      };
+
+      const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(String(v || "").trim());
+      const isPhone = (v) => {
+        const digits = String(v || "").replace(/\D/g, "");
+        return digits.length >= 10;
+      };
+
+      const openSuccess = () => {
+        successModal.classList.remove("hidden");
+        successModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      };
+      const closeSuccess = () => {
+        successModal.classList.add("hidden");
+        successModal.classList.remove("flex");
+        document.body.style.overflow = "";
+      };
+      $$("[data-close='success']").forEach((b) => b.addEventListener("click", closeSuccess));
+
+      leadForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = $("#name").value.trim();
+        const email = $("#email").value.trim();
+        const phone = $("#phone").value.trim();
+        const consent = $("#consent").checked;
+
+        let ok = true;
+        if (!name) { ok = false; showErr("name", true); } else showErr("name", false);
+        if (!isEmail(email)) { ok = false; showErr("email", true); } else showErr("email", false);
+        if (!isPhone(phone)) { ok = false; showErr("phone", true); } else showErr("phone", false);
+        if (!consent) { ok = false; showErr("consent", true); } else showErr("consent", false);
+
+        if (!ok) {
+          const firstErr = ["name", "email", "phone", "consent"].find((k) => !$("#" + k)?.checkValidity?.() || (k === "consent" && !consent));
+          const target = firstErr ? $("#" + firstErr) : $("#name");
+          target?.focus?.();
+          return;
+        }
+
+        const payload = {
+          name,
+          email,
+          phone,
+          team: $("#team").value,
+          source: $("#source").value,
+          msg: $("#msg").value.trim(),
+          ts: new Date().toISOString(),
+        };
+
+        try {
+          const key = "nimblecrm_leads";
+          const prev = JSON.parse(localStorage.getItem(key) || "[]");
+          prev.unshift(payload);
+          localStorage.setItem(key, JSON.stringify(prev.slice(0, 50)));
+        } catch (_) {}
+
+        leadForm.reset();
+        showErr("name", false);
+        showErr("email", false);
+        showErr("phone", false);
+        showErr("consent", false);
+        openSuccess();
+      });
+
+      const newsForm = $("#newsletter");
+      const newsEmail = $("#newsEmail");
+      const newsErr = $("#newsErr");
+      const newsOk = $("#newsOk");
+      newsForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = newsEmail.value.trim();
+        newsOk.classList.add("hidden");
+        if (!isEmail(v)) {
+          newsErr.classList.remove("hidden");
+          newsEmail.focus();
+          return;
+        }
+        newsErr.classList.add("hidden");
+        try {
+          const key = "nimblecrm_news";
+          const prev = JSON.parse(localStorage.getItem(key) || "[]");
+          prev.unshift({ email: v, ts: new Date().toISOString() });
+          localStorage.setItem(key, JSON.stringify(prev.slice(0, 50)));
+        } catch (_) {}
+        newsForm.reset();
+        newsOk.classList.remove("hidden");
+      });
+
+      const faqs = $$("#faq details");
+      faqs.forEach((d) => d.addEventListener("toggle", () => {
+        if (d.open) faqs.forEach((o) => { if (o !== d) o.open = false; });
+      }));
+
+      [videoModal, successModal].forEach((m) => {
+        m.addEventListener("click", (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLElement)) return;
+          const close = t.getAttribute("data-close");
+          if (close === "video") closeVideo();
+          if (close === "success") closeSuccess();
+        });
+      });
+
+      const phoneEl = $("#phone");
+      phoneEl.addEventListener("input", () => {
+        const raw = phoneEl.value;
+        const digits = raw.replace(/\D/g, "").slice(0, 11);
+        const d = digits.startsWith("8") ? "7" + digits.slice(1) : digits;
+        const p = d;
+        const parts = [];
+        if (p.length > 0) parts.push("+" + p.slice(0, 1));
+        if (p.length >= 2) parts.push(" (" + p.slice(1, 4));
+        if (p.length >= 4) parts[parts.length - 1] += ")";
+        if (p.length >= 5) parts.push(" " + p.slice(4, 7));
+        if (p.length >= 8) parts.push("-" + p.slice(7, 9));
+        if (p.length >= 10) parts.push("-" + p.slice(9, 11));
+        phoneEl.value = parts.join("");
+      });
+
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        $$('[class*="animate-"]').forEach((el) => {
+          el.className = el.className.replace(/\banimate-[^\s]+/g, "");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
